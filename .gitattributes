@@ -1,0 +1,3 @@
+*.Rmd linguist-detectable
+ml_salud/** linguist-vendored
+dashboard/** linguist-vendored

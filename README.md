@@ -1,31 +1,41 @@
-# Salud en el Atlántico — Bookdown
+# Healthcare Access in Atlántico, Colombia: R Report and Shiny App
 
-Este repositorio contiene el **informe Bookdown vigente** del proyecto de Alejandro Carvajal y Mateo Chang. El [libro publicado](https://acarvajalb21.github.io/EDAR/) se genera desde `index.Rmd` y los capítulos `01`–`07`; `docs/` conserva el HTML listo para GitHub Pages. El antiguo archivo `EDA_acceso_salud_Atlantico_CNPV2018.Rmd` permanece como antecedente, pero no forma parte del libro actual.
+*[Versión en español](README.es.md)*
 
-La pregunta del informe es qué patrones se observaron entre las personas del Atlántico que declararon un problema de salud en los 30 días previos al CNPV 2018, sin hospitalización, y hasta dónde permite clasificarlas la regla operativa `ACCESO_FORMAL_SALUD`. La cohorte tiene **136.034 personas**. La categoría `ACCESO_FORMAL_SALUD = 0` reúne **28.650 (21,06 %)**: 1.907 acudieron a su EPS y no fueron atendidas; las demás reportaron otra acción principal o ninguna. **No equivale a una tasa general de atención denegada ni de necesidad médica insatisfecha.**
+**Question:** among people who reported a health problem in the 30 days before the 2018 census, without hospitalization, which patterns appear in their route to care, and how far does the data support classifying them?
 
-## Estructura vigente
+**[Read the report](https://acarvajalb21.github.io/EDAR/)** · **[Open the Shiny app](https://shiny-salud-atlantico-409319239507.us-east1.run.app/)** · **[Python version and model code](https://github.com/acarvajalb21/EDAPYTHON)**
 
-- `index.Rmd`, `01`–`07-*.Rmd`, `_bookdown.yml`, `_output.yml`, `style.css`: fuentes y configuración del libro.
-- `data/`: cuadros **agregados** para reproducir las tablas; no contiene registros individuales.
-- `figures/`: gráficos del análisis y del modelo.
-- `scripts/`: preparación de agregados y auditoría.
-- `ml_salud/`: copia del pipeline y resultados que permiten regenerar el libro de forma independiente; la misma versión se entrega en EDAPYTHON.
-- `docs/`: HTML compilado que publica GitHub Pages.
-- [`shiny_salud/`](shiny_salud/README.md): aplicación Shiny en R, con sus pruebas y despliegue. Se publica en [Cloud Run](https://shiny-salud-atlantico-409319239507.us-east1.run.app/) y se documenta en el capítulo 8 del libro.
+## Key results
 
-El [Dash actual](https://dataviz-salud-atlantico-409319239507.us-east1.run.app/) y el código del modelo están en [EDAPYTHON](https://github.com/acarvajalb21/EDAPYTHON), carpetas `dash_salud/` y `ml_salud/`. El informe técnico de la [auditoría de octubre de 2026](https://github.com/acarvajalb21/EDAPYTHON/blob/main/ml_salud/experimentos_2026_10/INFORME_AUDITORIA.md) documenta la revisión de la versión 1; el modelo vigente (versión 2) y su protocolo están en `ml_salud/experimento_contexto/`. El antiguo `dashboard/` de este repositorio es un entregable anterior.
+- **136,034 people** in the analytic cohort; **28,650 (21.06%)** fell outside the defined formal route to care.
+- Of these, only 1,907 went to their insurer (EPS) and were not treated. The rest reported another main action or none, so the 21.06% is **not** a rate of denied care or unmet medical need.
+- The model is retrospective and validated only within the 2018 census. It should not inform decisions about individuals.
 
-## Reproducir el libro
+## What is in this repository
 
-Para leer el informe no hacen falta los microdatos: abra `docs/index.html` o el enlace publicado. Para volver a compilarlo, instale R, Pandoc y los paquetes `bookdown`, `rmarkdown` y `knitr`; luego, desde la raíz del repositorio:
+| Path | Contents |
+|---|---|
+| `index.Rmd`, `01`–`09-*.Rmd` | Bookdown chapters |
+| [`shiny_salud/`](shiny_salud/) | Shiny app in R, tests, Dockerfile, Cloud Run scripts |
+| `data/`, `figures/` | Aggregated tables and charts |
+| `scripts/` | Aggregate preparation and audit |
+| `ml_salud/` | Copy of the Python model pipeline, maintained in EDAPYTHON |
+| `docs/` | Published report |
+| `dashboard/`, `EDA_acceso_salud_Atlantico_CNPV2018.Rmd` | Previous versions, kept for reference |
 
-```powershell
+## Build the report
+
+Install R, Pandoc, and the `bookdown`, `rmarkdown`, and `knitr` packages, then run from the repository root:
+
+```bash
 Rscript build_bookdown.R
 ```
 
-`build_bookdown.R` escribe en `docs/` y copia la fuente desde `shiny_salud/www/fonts/`. Para **regenerar** las tablas y figuras desde cero se necesitan además Python, las dependencias de `ml_salud` y los cuatro CSV departamentales del CNPV 2018 del DANE (`5PER`, `2HOG`, `1VIV`, `MGN`, departamento 08). Ejecute desde la raíz `python scripts/preparar_resumen.py --data-dir RUTA_CSV_DANE` y luego `python scripts/preparar_auditoria.py`. Los scripts verifican las huellas de los archivos. Los microdatos originales no se suben a GitHub.
+Regenerating tables from scratch also requires Python and the four CNPV 2018 files for department 08 from [DANE](https://microdatos.dane.gov.co/catalog/643). Individual records are not stored in this repository.
 
-**Estado metodológico:** el modelo es retrospectivo y su validación se limita al censo 2018. No se ha demostrado que sus patrones sirvan para decisiones sobre personas actuales. Antes de redefinir la pregunta o la etiqueta del proyecto hace falta comprobar la viabilidad de una fuente que observe barreras reales de atención.
+## Authors
 
-Fuente: [DANE, CNPV 2018](https://microdatos.dane.gov.co/catalog/643).
+Joint academic project by Alejandro Carvajal and Mateo Chang, Universidad del Norte.
+
+Data: [DANE, CNPV 2018](https://microdatos.dane.gov.co/catalog/643).
