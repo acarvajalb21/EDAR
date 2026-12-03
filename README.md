@@ -4,7 +4,20 @@
 
 **Question:** among people who reported a health problem in the 30 days before the 2018 census, without hospitalization, which patterns appear in their route to care, and how far does the data support classifying them?
 
-**[Read the report](https://acarvajalb21.github.io/EDAR/)** · **[Open the Shiny app](https://shiny-salud-atlantico-409319239507.us-east1.run.app/)** · **[Python version and model code](https://github.com/acarvajalb21/EDAPYTHON)**
+[![Read the report](https://img.shields.io/badge/Read%20the%20report-Bookdown-276DC3?style=for-the-badge&logo=r&logoColor=white)](https://acarvajalb21.github.io/EDAR/)
+[![Open the Shiny app](https://img.shields.io/badge/Open%20the%20app-Shiny-0b3a5c?style=for-the-badge&logo=rstudioide&logoColor=white)](https://shiny-salud-atlantico-409319239507.us-east1.run.app/)
+[![Python version](https://img.shields.io/badge/Python%20version-EDAPYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://github.com/acarvajalb21/EDAPYTHON)
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://shiny-salud-atlantico-409319239507.us-east1.run.app/"><img src="assets/readme/shiny-app.png" alt="Shiny app home screen"></a></td>
+    <td width="50%"><a href="https://acarvajalb21.github.io/EDAR/"><img src="figuras/09_mapa_acceso_municipal.png" alt="Map of formal healthcare access by municipality in Atlántico"></a></td>
+  </tr>
+  <tr>
+    <td><sub>Shiny app (interface in Spanish). It starts on demand and may take about 10 seconds to open.</sub></td>
+    <td><sub>Formal healthcare access by municipality, built with ggplot2.</sub></td>
+  </tr>
+</table>
 
 ## Key results
 
